@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بلوم كافيه | Bloom Café - لحظات دافئة بطعم السعادة</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط جوجل (Cairo, Tajawal, Playfair Display) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFF9F9',
+                        blush: '#FDE8EC',
+                        rose: '#E8B4BC',
+                        mauve: '#8D5B66',
+                        cocoa: '#4A373B',
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(141, 91, 102, 0.12)',
+                        'card': '0 8px 30px rgba(232, 180, 188, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF9F9;
+            color: #4A373B;
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* تأثيرات ناعمة للعناصر */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E8B4BC;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8D5B66;
+        }
+
+        /* تأثير زجاجي ناعم للهيدر */
+        .glass-nav {
+            background: rgba(255, 249, 249, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(232, 180, 188, 0.3);
+        }
+
+        /* إخفاء شريط التمرير الأفقي في التبويبات على الموبايل */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* خلفية مزخرفة ناعمة */
+        .blob-bg {
+            background-image: radial-gradient(circle at 15% 50%, rgba(253, 232, 236, 0.7) 0%, transparent 50%),
+                              radial-gradient(circle at 85% 30%, rgba(232, 180, 188, 0.25) 0%, transparent 45%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blush selection:text-mauve">
+
+    <!-- شريط التنقل (Navbar) -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-mauve group-hover:bg-mauve group-hover:text-white transition-colors duration-300 shadow-sm">
+                        <i class="fa-solid fa-seedling text-lg"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold text-cocoa leading-none tracking-tight">بلوم كافيه</span>
+                        <span class="text-[11px] font-serif italic text-mauve tracking-wider">Bloom Café</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل (للكمبيوتر) -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-semibold text-cocoa hover:text-mauve transition-colors">الرئيسية</a>
+                    <a href="#menu" class="text-sm font-semibold text-cocoa hover:text-mauve transition-colors">المنيو</a>
+                    <a href="#story" class="text-sm font-semibold text-cocoa hover:text-mauve transition-colors">قصتنا</a>
+                    <a href="#gallery" class="text-sm font-semibold text-cocoa hover:text-mauve transition-colors">اللحظات</a>
+                    <a href="#reviews" class="text-sm font-semibold text-cocoa hover:text-mauve transition-colors">آراء الزبائن</a>
+                    <a href="#contact" class="text-sm font-semibold text-cocoa hover:text-mauve transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- أزرار الإجراءات -->
+                <div class="flex items-center gap-3">
+                    <!-- زر السلة -->
+                    <button onclick="toggleCart()" class="relative p-2.5 rounded-full bg-blush text-mauve hover:bg-rose hover:text-white transition-all duration-300 shadow-sm" aria-label="سلة الطلبات">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-mauve text-white text-[11px] font-bold flex items-center justify-center shadow-sm transform scale-0 transition-transform duration-300">0</span>
+                    </button>
+
+                    <!-- زر احجز طاولة -->
+                    <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-mauve text-white text-sm font-semibold hover:bg-cocoa transition-all duration-300 shadow-soft hover:shadow-lg transform hover:-translate-y-0.5">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>احجز طاولة</span>
+                    </button>
+
+                    <!-- زر القائمة للموبايل -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-blush/60 text-cocoa hover:bg-blush transition-colors" aria-label="القائمة">
+                        <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للموبايل -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream/95 backdrop-blur-md border-b border-rose/30 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-cocoa hover:bg-blush hover:text-mauve transition-colors">الرئيسية</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-cocoa hover:bg-blush hover:text-mauve transition-colors">المنيو</a>
+            <a href="#story" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-cocoa hover:bg-blush hover:text-mauve transition-colors">قصتنا</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-cocoa hover:bg-blush hover:text-mauve transition-colors">اللحظات</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-cocoa hover:bg-blush hover:text-mauve transition-colors">آراء الزبائن</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-cocoa hover:bg-blush hover:text-mauve transition-colors">تواصل معنا</a>
+            <button onclick="toggleMobileMenu(); openBookingModal();" class="w-full mt-2 flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-mauve text-white text-base font-semibold hover:bg-cocoa transition-colors shadow-soft">
+                <i class="fa-regular fa-calendar-check"></i>
+                <span>احجز طاولة الآن</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="relative pt-28 pb-16 md:pt-36 md:pb-24 blob-bg overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- النصوص -->
+                <div class="lg:col-span-6 text-center lg:text-right fade-in-up z-10">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush border border-rose/40 text-mauve text-xs sm:text-sm font-semibold mb-6">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>ركنك الهادئ في قلب المدينة</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-cocoa leading-[1.25] mb-6">
+                        لحظات دافئة <br>
+                        <span class="text-mauve relative inline-block">
+                            بطعم السعادة
+                            <svg class="absolute -bottom-2 left-0 w-full h-3 text-rose/60" viewBox="0 0 200 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2.00025 6.99997C48.5003 1.49997 148.5 -0.499996 198 6.99997" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-cocoa/80 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+                        في <strong>بلوم كافيه</strong>، نجمع بين عبق القهوة المختصة، رقة ألوان الباستيل الوردية، والحلويات المصنوعة بحب لتصنع ذكريات لا تُنسى مع من تحب.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-mauve text-white font-bold text-base hover:bg-cocoa transition-all duration-300 shadow-soft hover:shadow-xl transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-mug-hot"></i>
+                            <span>تصفح المنيو</span>
+                        </a>
+                        <button onclick="openBookingModal()" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-mauve border-2 border-rose/50 font-bold text-base hover:bg-blush transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-heart"></i>
+                            <span>احجز الآن</span>
+                        </button>
+                    </div>
+                    <!-- إحصائيات لطيفة -->
+                    <div class="mt-10 pt-8 border-t border-rose/30 flex items-center justify-center lg:justify-start gap-8 sm:gap-12">
+                        <div>
+                            <div class="text-2xl font-extrabold text-mauve">+30</div>
+                            <div class="text-xs text-cocoa/70 font-medium">مشروب وحلوى</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-extrabold text-mauve">100%</div>
+                            <div class="text-xs text-cocoa/70 font-medium">بن مختص طازج</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-extrabold text-mauve">4.9</div>
+                            <div class="text-xs text-cocoa/70 font-medium">تقييم الزبائن</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الصورة الرئيسية -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-full">
+                        <!-- إطار ديكوري خلفي -->
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-blush to-rose/40 rounded-[3rem] transform rotate-3 opacity-70 blur-sm"></div>
+                        <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] sm:aspect-square lg:aspect-[4/4.3]">
+                            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" 
+                                 alt="أجواء بلوم كافيه الدافئة" 
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                                 onerror="this.src='https://placehold.co/800x900/FDE8EC/8D5B66?text=Bloom+Cafe'">
+                        </div>
+                        <!-- بطاقة عائمة -->
+                        <div class="absolute -bottom-5 -right-2 sm:bottom-6 sm:-right-6 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-card border border-blush flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+                            <div class="w-12 h-12 rounded-xl bg-blush flex items-center justify-center text-mauve text-xl">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-cocoa/60 font-medium">الأكثر طلباً اليوم</p>
+                                <p class="text-sm font-bold text-cocoa">روز لاتيه بالورد</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المنيو (Featured Menu) -->
+    <section id="menu" class="py-20 bg-white/60 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="font-serif italic text-mauve text-lg">Our Menu</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-cocoa mt-1 mb-4">قائمتنا المختارة بحب</h2>
+                <p class="text-cocoa/75 text-sm sm:text-base">كل كوب وقطعة حلوى تُحضر طازجة يومياً بأجود المكونات لتمنحك تجربة مثالية.</p>
+            </div>
+
+            <!-- تبويبات التصنيف -->
+            <div class="flex items-center justify-start sm:justify-center gap-3 overflow-x-auto no-scrollbar pb-4 mb-10">
+                <button onclick="filterMenu('all')" class="filter-btn active px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-mauve text-white shadow-soft whitespace-nowrap" data-category="all">
+                    الكل
+                </button>
+                <button onclick="filterMenu('hot')" class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-blush/70 text-cocoa hover:bg-blush whitespace-nowrap" data-category="hot">
+                    قهوة ومشروبات
+                </button>
+                <button onclick="filterMenu('dessert')" class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-blush/70 text-cocoa hover:bg-blush whitespace-nowrap" data-category="dessert">
+                    حلويات ومخبوزات
+                </button>
+                <button onclick="filterMenu('cold')" class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-blush/70 text-cocoa hover:bg-blush whitespace-nowrap" data-category="cold">
+                    مشروبات باردة
+                </button>
+            </div>
+
+            <!-- شبكة المنتجات -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- يتم ملء البطاقات ديناميكياً عبر JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم قصتنا (About Us / Story) -->
+    <section id="story" class="py-20 bg-cream relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 order-2 lg:order-1">
+                    <div class="relative">
+                        <div class="absolute -inset-3 bg-blush rounded-[2.5rem] transform -rotate-2"></div>
+                        <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=900&q=80" 
+                             alt="تفاصيل بلوم كافيه" 
+                             class="relative rounded-[2rem] shadow-soft w-full h-[380px] sm:h-[460px] object-cover border-4 border-white"
+                             onerror="this.src='https://placehold.co/800x600/FDE8EC/8D5B66?text=Our+Story'">
+                    </div>
+                </div>
+                <div class="lg:col-span-6 order-1 lg:order-2 text-center lg:text-right">
+                    <span class="font-serif italic text-mauve text-lg">Our Story</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-cocoa mt-1 mb-6">حكاية بدأت بحلم وردي وفنجان قهوة</h2>
+                    <p class="text-cocoa/80 leading-relaxed mb-5 text-base">
+                        وُلدت فكرة <strong>بلوم كافيه</strong> من رغبتنا في خلق مساحة صغيرة تفصلك عن صخب المدينة، مكان يجمع بين الهدوء البصري بألوان الباستيل الناعمة ودفء الإضاءة الطبيعية، لتشعر وكأنك في منزلك الثاني.
+                    </p>
+                    <p class="text-cocoa/80 leading-relaxed mb-8 text-base">
+                        نؤمن بأن التفاصيل الصغيرة هي التي تصنع الفارق؛ من اختيار حبوب البن الفاخرة، إلى تزيين المخبوزات ببتلات الورد الطبيعي، وحتى الابتسامة التي نستقبلك بها كل صباح.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 text-right">
+                        <div class="p-4 rounded-2xl bg-white border border-blush shadow-sm">
+                            <i class="fa-solid fa-heart text-rose text-xl mb-2"></i>
+                            <h4 class="font-bold text-cocoa text-sm">أجواء مريحة</h4>
+                            <p class="text-xs text-cocoa/65 mt-1">موسيقى هادئة وتصميم مريح للعمل أو الاسترخاء.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-blush shadow-sm">
+                            <i class="fa-solid fa-award text-rose text-xl mb-2"></i>
+                            <h4 class="font-bold text-cocoa text-sm">جودة لا تقبل المساومة</h4>
+                            <p class="text-xs text-cocoa/65 mt-1">مكونات طبيعية طازجة نختارها بعناية فائقة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المعرض (Gallery / Instagram Vibe) -->
+    <section id="gallery" class="py-20 bg-blush/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="font-serif italic text-mauve text-lg">@bloomcafe.eg</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-cocoa mt-1 mb-3">لحظات من بلوم</h2>
+                <p class="text-cocoa/75 text-sm sm:text-base">شاركنا صورك المفضلة باستخدام الوسم #بلوم_كافيه</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
+                <div class="group relative rounded-2xl overflow-hidden aspect-square shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="قهوة الصباح" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-mauve/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-instagram text-3xl"></i>
+                    </div>
+                </div>
+                <div class="group relative rounded-2xl overflow-hidden aspect-square shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80" alt="مشروبات منعشة" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-mauve/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-instagram text-3xl"></i>
+                    </div>
+                </div>
+                <div class="group relative rounded-2xl overflow-hidden aspect-square shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=600&q=80" alt="حلويات وردية" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-mauve/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-instagram text-3xl"></i>
+                    </div>
+                </div>
+                <div class="group relative rounded-2xl overflow-hidden aspect-square shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="لاتيه آرت" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-mauve/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-instagram text-3xl"></i>
+                    </div>
+                </div>
+                <div class="group relative rounded-2xl overflow-hidden aspect-square shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80" alt="كيك التوت" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-mauve/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-instagram text-3xl"></i>
+                    </div>
+                </div>
+                <div class="group relative rounded-2xl overflow-hidden aspect-square shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="أجواء الكافيه" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-mauve/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
+                        <i class="fa-brands fa-instagram text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم آراء الزبائن (Testimonials) -->
+    <section id="reviews" class="py-20 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="font-serif italic text-mauve text-lg">Testimonials</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-cocoa mt-1 mb-3">ماذا يقول عنا أحباؤنا؟</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- رأي 1 -->
+                <div class="bg-white p-7 rounded-3xl shadow-card border border-blush/80 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-cocoa/80 text-sm leading-relaxed mb-6">
+                        "أحلى مكان ممكن تروحه عشان تفصل عن الدنيا! الروز لاتيه طعمه خيالي والديكور يفتح النفس للتصوير. أكيد هكرر الزيارة تاني قريب."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blush text-mauve font-bold flex items-center justify-center">س</div>
+                        <div>
+                            <h4 class="font-bold text-cocoa text-sm">سلمى محمود</h4>
+                            <p class="text-xs text-cocoa/50">زبونة دائمة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- رأي 2 -->
+                <div class="bg-white p-7 rounded-3xl shadow-card border border-blush/80 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-cocoa/80 text-sm leading-relaxed mb-6">
+                        "الستروبيري ماتشا عندهم رقم واحد في المدينة، وكرواسون الفستق والورد كان هش وطازج جداً. الخدمة سريعة والمكان هادي."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blush text-mauve font-bold flex items-center justify-center">ن</div>
+                        <div>
+                            <h4 class="font-bold text-cocoa text-sm">نوران أحمد</h4>
+                            <p class="text-xs text-cocoa/50">محبة للقهوة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- رأي 3 -->
+                <div class="bg-white p-7 rounded-3xl shadow-card border border-blush/80 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-cocoa/80 text-sm leading-relaxed mb-6">
+                        "حجزت طاولة لعيد ميلاد صاحبتي وكانوا متعاونين جداً، التورتة والتقديم كانوا فوق التوقعات. شكراً لفريق بلوم كافيه!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-blush text-mauve font-bold flex items-center justify-center">م</div>
+                        <div>
+                            <h4 class="font-bold text-cocoa text-sm">مريم حسن</h4>
+                            <p class="text-xs text-cocoa/50">زائرة جديدة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر (Footer) -->
+    <footer id="contact" class="bg-cocoa text-cream pt-16 pb-8 rounded-t-[3rem]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- عن الكافيه -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-mauve">
+                            <i class="fa-solid fa-seedling text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-bold">بلوم كافيه</span>
+                    </div>
+                    <p class="text-sm text-cream/70 leading-relaxed mb-5">
+                        مساحتك الهادئة لتذوق أجود أنواع القهوة المختصة والحلويات الفرنسية في أجواء دافئة بألوان الباستيل.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-rose hover:text-cocoa flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-rose hover:text-cocoa flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-rose hover:text-cocoa flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-blush">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/75">
+                        <li><a href="#home" class="hover:text-rose transition-colors">الرئيسية</a></li>
+                        <li><a href="#menu" class="hover:text-rose transition-colors">قائمة الطعام</a></li>
+                        <li><a href="#story" class="hover:text-rose transition-colors">قصتنا</a></li>
+                        <li><a href="#reviews" class="hover:text-rose transition-colors">آراء الزبائن</a></li>
+                    </ul>
+                </div>
+
+                <!-- ساعات العمل -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-blush">ساعات العمل</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/75">
+                        <li class="flex justify-between">
+                            <span>السبت - الأربعاء:</span>
+                            <span>9 ص - 11 م</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>الخميس - الجمعة:</span>
+                            <span>9 ص - 1 ص</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- تواصل معنا -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-blush">تواصل معنا</h4>
+                    <ul class="space-y-3 text-sm text-cream/75">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-rose mt-1"></i>
+                            <span>12 شارع الزهور، حي المعادي، القاهرة (موقع افتراضي)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-rose"></i>
+                            <span dir="ltr">+20 100 000 0000</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-rose"></i>
+                            <span>hello@bloomcafe.eg</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-cream/60">
+                <p>&copy; 2026 بلوم كافيه (Bloom Café). جميع الحقوق محفوظة. صُنع بحب وشغف للقهوة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة سلة الطلبات (Cart Drawer) -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-cocoa/40 backdrop-blur-sm z-50 hidden transition-opacity duration-300 opacity-0"></div>
+    <div id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-cream shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-blush flex items-center justify-between bg-white">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-mauve text-xl"></i>
+                <h3 class="text-lg font-bold text-cocoa">سلة طلباتك</h3>
+            </div>
+            <button onclick="toggleCart()" class="w-9 h-9 rounded-full bg-blush/70 text-cocoa hover:bg-rose hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- يتم ملء عناصر السلة هنا -->
+        </div>
+
+        <div class="p-6 border-t border-blush bg-white">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-cocoa/70 font-medium">الإجمالي الكلي:</span>
+                <span id="cart-total" class="text-xl font-extrabold text-mauve">0 ج.م</span>
+            </div>
+            <button onclick="checkoutCart()" class="w-full py-3.5 rounded-full bg-mauve text-white font-bold hover:bg-cocoa transition-all duration-300 shadow-soft flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check-circle"></i>
+                <span>تأكيد الطلب</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- نافذة حجز طاولة (Booking Modal) -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeBookingModal()" class="absolute inset-0 bg-cocoa/50 backdrop-blur-sm"></div>
+        <div class="relative bg-cream rounded-[2rem] shadow-2xl w-full max-w-lg overflow-hidden border border-rose/40 z-10 fade-in-up">
+            <div class="bg-blush/70 px-6 py-5 flex items-center justify-between border-b border-rose/30">
+                <div>
+                    <h3 class="text-xl font-bold text-cocoa">احجز طاولتك المفضلة</h3>
+                    <p class="text-xs text-mauve mt-0.5">نحن بانتظارك لصنع لحظات سعيدة معاً</p>
+                </div>
+                <button onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-white text-cocoa hover:bg-mauve hover:text-white flex items-center justify-center transition-colors shadow-sm">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <form id="booking-form" onsubmit="submitBooking(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-cocoa mb-1.5">الاسم الكامل</label>
+                    <input type="text" required placeholder="مثال: سلمى أحمد" class="w-full px-4 py-3 rounded-xl bg-white border border-rose/40 focus:border-mauve focus:outline-none text-sm text-cocoa">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-cocoa mb-1.5">رقم الهاتف</label>
+                    <input type="tel" required placeholder="010xxxxxxxx" class="w-full px-4 py-3 rounded-xl bg-white border border-rose/40 focus:border-mauve focus:outline-none text-sm text-cocoa">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-cocoa mb-1.5">التاريخ</label>
+                        <input type="date" required class="w-full px-4 py-3 rounded-xl bg-white border border-rose/40 focus:border-mauve focus:outline-none text-sm text-cocoa">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-cocoa mb-1.5">الوقت</label>
+                        <input type="time" required class="w-full px-4 py-3 rounded-xl bg-white border border-rose/40 focus:border-mauve focus:outline-none text-sm text-cocoa">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-cocoa mb-1.5">عدد الأفراد</label>
+                    <select class="w-full px-4 py-3 rounded-xl bg-white border border-rose/40 focus:border-mauve focus:outline-none text-sm text-cocoa">
+                        <option value="1">شخص واحد</option>
+                        <option value="2" selected>شخصان</option>
+                        <option value="3">3 أشخاص</option>
+                        <option value="4">4 أشخاص</option>
+                        <option value="5+">5 أشخاص أو أكثر</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full mt-2 py-3.5 rounded-full bg-mauve text-white font-bold hover:bg-cocoa transition-all duration-300 shadow-soft">
+                    تأكيد الحجز
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- رسالة تنبيه منبثقة (Toast Notification) -->
+    <div id="toast" class="fixed bottom-6 right-6 left-6 sm:left-auto sm:w-80 bg-cocoa text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 z-50 transform translate-y-24 opacity-0 transition-all duration-300">
+        <div class="w-8 h-8 rounded-full bg-rose/30 text-blush flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <span id="toast-message" class="text-sm font-medium">تمت الإضافة بنجاح!</span>
+    </div>
+
+    <!-- كود JavaScript التفاعلي -->
+    <script>
+        // بيانات المنيو
+        const menuItems = [
+            {
+                id: 1,
+                name: 'روز لاتيه',
+                category: 'hot',
+                price: 85,
+                desc: 'إسبريسو غني مع حليب مخملي ونكهة الورد الطبيعي المميزة.',
+                img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 2,
+                name: 'ستروبيري ماتشا',
+                category: 'cold',
+                price: 110,
+                desc: 'طبقات ساحرة من بيوريه الفراولة الطازج، الحليب البارد، والماتشا اليابانية.',
+                img: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 3,
+                name: 'تارت التوت والكريمة',
+                category: 'dessert',
+                price: 95,
+                desc: 'عجينة تارت مقرمشة محشوة بكريمة الفانيلا ومزينة بالتوت الطازج.',
+                img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 4,
+                name: 'كرواسون بالورد والفستق',
+                category: 'dessert',
+                price: 75,
+                desc: 'كرواسون فرنسي هش بالزبدة محشو بكريمة الفستق ومزين ببتلات الورد.',
+                img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 5,
+                name: 'آيس فانيلا لاتيه',
+                category: 'cold',
+                price: 80,
+                desc: 'قهوة مثلجة منعشة مع شراب الفانيلا الطبيعي لمزاج صيفي رائع.',
+                img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 6,
+                name: 'تشيز كيك باللوتس',
+                category: 'dessert',
+                price: 105,
+                desc: 'تشيز كيك كريمية غنية بطبقة وفيرة من زبدة وبسكويت اللوتس.',
+                img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        let cart = [];
+
+        // عرض المنيو
+        function renderMenu(category = 'all') {
+            const grid = document.getElementById('menu-grid');
+            const filtered = category === 'all' ? menuItems : menuItems.filter(item => item.category === category);
+            
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-[2rem] overflow-hidden shadow-card border border-blush/60 hover:shadow-xl transition-all duration-300 group flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/FDE8EC/8D5B66?text=Bloom+Cafe'">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-mauve font-extrabold text-sm shadow-sm">
+                            ${item.price} ج.م
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-lg font-bold text-cocoa mb-2">${item.name}</h3>
+                        <p class="text-xs sm:text-sm text-cocoa/70 leading-relaxed mb-5 flex-1">${item.desc}</p>
+                        <button onclick="addToCart(${item.id})" class="w-full py-3 rounded-full bg-blush text-mauve font-bold text-sm hover:bg-mauve hover:text-white transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>أضف للطلب</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // تصفية المنيو
+        function filterMenu(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.remove('bg-blush/70', 'text-cocoa');
+                    btn.classList.add('bg-mauve', 'text-white', 'shadow-soft');
+                } else {
+                    btn.classList.remove('bg-mauve', 'text-white', 'shadow-soft');
+                    btn.classList.add('bg-blush/70', 'text-cocoa');
+                }
+            });
+            renderMenu(category);
+        }
+
+        // إضافة للسلة
+        function addToCart(id) {
+            const item = menuItems.find(i => i.id === id);
+            const existing = cart.find(i => i.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...item, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`تمت إضافة "${item.name}" إلى سلتك`);
+        }
+
+        // تغيير الكمية
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
+
+        // تحديث واجهة السلة
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const badge = document.getElementById('cart-badge');
+
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            badge.textContent = totalQty;
+            if (totalQty > 0) {
+                badge.classList.remove('scale-0');
+                badge.classList.add('scale-100');
+            } else {
+                badge.classList.remove('scale-100');
+                badge.classList.add('scale-0');
+            }
+
+            totalEl.textContent = `${totalPrice} ج.م`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center text-cocoa/50 py-12">
+                        <i class="fa-solid fa-basket-shopping text-5xl text-blush mb-4"></i>
+                        <p class="font-semibold text-base text-cocoa/70">سلتك فارغة حالياً</p>
+                        <p class="text-xs mt-1">أضف بعض المشروبات والحلويات اللذيذة!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-4 bg-white p-3 rounded-2xl border border-blush/80 shadow-sm">
+                    <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-sm text-cocoa truncate">${item.name}</h4>
+                        <p class="text-xs font-bold text-mauve mt-0.5">${item.price * item.qty} ج.م</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-blush/50 rounded-full px-2 py-1">
+                        <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded-full bg-white text-cocoa hover:bg-mauve hover:text-white flex items-center justify-center text-xs transition-colors">-</button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded-full bg-white text-cocoa hover:bg-mauve hover:text-white flex items-center justify-center text-xs transition-colors">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // فتح/إغلاق السلة
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // تأكيد الطلب
+        function checkoutCart() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة، أضف منتجات أولاً!');
+                return;
+            }
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            cart = [];
+            updateCartUI();
+            toggleCart();
+            showToast(`تم تأكيد طلبك بنجاح بقيمة ${total} ج.م! جاري التحضير بحب.`);
+        }
+
+        // فتح/إغلاق مودال الحجز
+        function openBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            closeBookingModal();
+            e.target.reset();
+            showToast('تم تأكيد حجز طاولتك بنجاح! بانتظارك في بلوم كافيه.');
+        }
+
+        // قائمة الموبايل
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        }
+
+        // إظهار التنبيه (Toast)
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // التشغيل الأولي
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu('all');
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
